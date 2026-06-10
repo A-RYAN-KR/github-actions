@@ -9,10 +9,6 @@ let currentFilter: FilterType = 'ALL';
 const VITE_ENABLE_PREMIUM = import.meta.env.VITE_ENABLE_PREMIUM === 'true';
 const VITE_ANALYTICS_KEY = import.meta.env.VITE_ANALYTICS_KEY || '';
 
-// type error
-let temp: Todo = 30;
-console.log(temp);
-
 // DOM Elements
 const todoForm = document.getElementById('todo-form') as HTMLFormElement;
 const todoInput = document.getElementById('todo-input') as HTMLInputElement;
