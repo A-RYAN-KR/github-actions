@@ -1,0 +1,22 @@
+{
+  "project": "ts-todo-actions",
+  "environments": {
+    "staging": {
+      "url": "https://staging.taskflow.local",
+      "analytics": false
+    },
+    "production": {
+      "url": "https://taskflow.local",
+      "analytics": true
+    }
+  },
+  "linting": {
+    "strictTypecheck": true,
+    "warnOnUnused": true
+  },
+  "build": {
+    "bundleTarget": "es2022",
+    "minify": true,
+    "outputDir": "dist"
+  }
+}

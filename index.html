@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeScript Premium Todo App</title>
+  <meta name="description" content="A state-of-the-art glassmorphism Todo Application built with TypeScript, Vite, and Vitest, serving as a GitHub Actions demonstration.">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main class="app-container">
+    <header>
+      <h1>TaskFlow</h1>
+      <span class="subtitle">Next-generation TypeScript Todo Engine</span>
+      <div id="premium-badge-container">
+        <!-- Will be populated dynamically based on VITE_ENABLE_PREMIUM env -->
+      </div>
+    </header>
+
+    <!-- Metrics panel -->
+    <section class="stats-panel" aria-label="Todo Statistics">
+      <div class="stat-item">
+        <span class="stat-val" id="stats-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val" id="stats-active">0</span>
+        <span class="stat-label">Active</span>
+      </div>
+      <div class="stat-item completion">
+        <span class="stat-val" id="stats-pct">0%</span>
+        <span class="stat-label">Ratio</span>
+      </div>
+    </section>
+
+    <!-- Create new Todo -->
+    <form class="todo-form" id="todo-form">
+      <input 
+        type="text" 
+        id="todo-input" 
+        class="todo-input" 
+        placeholder="Enter a task to focus on..." 
+        required
+        autocomplete="off"
+      >
+      <button type="submit" class="todo-submit">Add Task</button>
+    </form>
+
+    <!-- Toolbar Filters -->
+    <section class="filter-toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-filter="ALL" id="tab-all">All</button>
+        <button class="tab-btn" data-filter="ACTIVE" id="tab-active">Active</button>
+        <button class="tab-btn" data-filter="COMPLETED" id="tab-completed">Completed</button>
+      </div>
+      <button class="clear-btn" id="clear-completed-btn">Clear Completed</button>
+    </section>
+
+    <!-- Active Todos -->
+    <ul class="todo-list" id="todo-list">
+      <!-- Dynamic list elements will be inserted here -->
+    </ul>
+
+    <!-- Mock Premium/Secret Analytics Display -->
+    <section id="analytics-section">
+      <!-- Populated dynamically if analytics key is present -->
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

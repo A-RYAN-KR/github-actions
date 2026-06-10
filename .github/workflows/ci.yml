@@ -1,0 +1,101 @@
+name: TaskFlow CI/CD Pipeline
+
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'config/**'
+      - '.github/workflows/**'
+      - 'package.json'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'index.html'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'config/**'
+      - '.github/workflows/**'
+      - 'package.json'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'index.html'
+
+jobs:
+  build:
+    name: Compilation & Asset Bundling
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Application Bundle
+        env:
+          VITE_ENABLE_PREMIUM: "true"
+          VITE_ANALYTICS_KEY: ${{ secrets.VITE_ANALYTICS_KEY }}
+        run: npm run build
+
+      - name: Upload Production Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-assets
+          path: dist/
+          retention-days: 7
+
+  test:
+    name: Matrix Testing & Type Verification
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Validate TypeScript Compilation
+        run: npm run typecheck
+
+      - name: Execute Vitest Unit Tests
+        run: npm run test
+
+  deploy:
+    name: Dry-Run Deployment
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Built Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: production-assets
+          path: dist
+
+      - name: Verify Bundle Integrity
+        run: |
+          echo "Verifying compiled asset structure..."
+          if [ ! -f "dist/index.html" ]; then
+            echo "Error: dist/index.html is missing!"
+            exit 1
+          fi
+          echo "Integrity check passed: Production build verified successfully."
+
+      - name: Simulate Ship to Staging/Production
+        run: |
+          echo "Deploying production-ready build to server cluster..."
+          echo "Status: SUCCESS - Deployment completed."
